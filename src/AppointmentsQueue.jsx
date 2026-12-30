@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useClinic } from "./ClinicContext";
+import { useClinic, API_BASE_URL } from "./ClinicContext";
 
 export default function AppointmentsQueue() {
   const { doctors, patients, appointments, refreshAll } = useClinic();
@@ -14,7 +14,7 @@ export default function AppointmentsQueue() {
     e.preventDefault();
     setErrorMsg("");
 
-    const res = await fetch("http://localhost:8080/api/appointments", {
+    const res = await fetch(`${API_BASE_URL}/api/appointments`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -38,7 +38,7 @@ export default function AppointmentsQueue() {
   };
 
   const handleCompleteVisit = async (id) => {
-    await fetch(`http://localhost:8080/api/appointments/${id}/status?status=COMPLETED`, {
+    await fetch(`${API_BASE_URL}/api/appointments/${id}/status?status=COMPLETED`, {
       method: "PUT"
     });
     refreshAll();

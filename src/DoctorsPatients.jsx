@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useClinic } from "./ClinicContext";
+import { useClinic, API_BASE_URL } from "./ClinicContext";
 
 export default function DoctorsPatients() {
   const { doctors, patients, refreshAll } = useClinic();
@@ -15,7 +15,7 @@ export default function DoctorsPatients() {
 
   const handleAddDoctor = async (e) => {
     e.preventDefault();
-    await fetch("http://localhost:8080/api/doctors", {
+    await fetch(`${API_BASE_URL}/api/doctors`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: docName, specialization, consultationFee })
@@ -28,7 +28,7 @@ export default function DoctorsPatients() {
 
   const handleAddPatient = async (e) => {
     e.preventDefault();
-    await fetch("http://localhost:8080/api/patients", {
+    await fetch(`${API_BASE_URL}/api/patients`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fullName, phone, age, gender })

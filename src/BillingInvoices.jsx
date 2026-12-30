@@ -1,10 +1,10 @@
-import { useClinic } from "./ClinicContext";
+import { useClinic, API_BASE_URL } from "./ClinicContext";
 
 export default function BillingInvoices() {
   const { invoices, refreshAll } = useClinic();
 
   const handleMarkPaid = async (id) => {
-    await fetch(`http://localhost:8080/api/invoices/${id}/pay`, {
+    await fetch(`${API_BASE_URL}/api/invoices/${id}/pay`, {
       method: "PUT"
     });
     refreshAll();
