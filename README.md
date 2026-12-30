@@ -13,10 +13,10 @@ A fullstack healthcare clinic and patient queue management application built wit
 ## 📸 Application Screenshots
 
 ### 1. Doctors & Patients Dashboard
-<img width="1920" height="1080" alt="Doctors and Patients Dashboard" src="https://github.com" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9c5fee69-ec30-46b9-b0fb-5ea6570ec104" />
 
 ### 2. Live Appointment Queue & Token Generation
-<img width="1920" height="1080" alt="Live Appointment Queue" src="https://github.com" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/ef03a373-1d29-48bf-94ec-a4ce19ae7956" />
 
 ---
 
