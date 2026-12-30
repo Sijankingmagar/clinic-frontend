@@ -2,6 +2,8 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const ClinicContext = createContext();
 
+export const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+
 export default function ClinicProvider({ children }) {
   const [doctors, setDoctors] = useState([]);
   const [patients, setPatients] = useState([]);
@@ -12,10 +14,10 @@ export default function ClinicProvider({ children }) {
   const refreshAll = async () => {
     try {
       const [docRes, patRes, appRes, invRes] = await Promise.all([
-        fetch("http://localhost:8080/api/doctors"),
-        fetch("http://localhost:8080/api/patients"),
-        fetch("http://localhost:8080/api/appointments"),
-        fetch("http://localhost:8080/api/invoices")
+        fetch(`${API_BASE_URL}/api/doctors`),
+        fetch(`${API_BASE_URL}/api/patients`),
+        fetch(`${API_BASE_URL}/api/appointments`),
+        fetch(`${API_BASE_URL}/api/invoices`)
       ]);
 
       setDoctors(await docRes.json());
